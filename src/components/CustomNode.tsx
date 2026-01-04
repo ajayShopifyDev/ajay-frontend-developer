@@ -8,58 +8,38 @@ interface CustomNodeProps {
     data: NodeData;
 }
 
-const levelStyles = {
-    1: {
-        background: 'linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%)',
-        border: '2px solid rgba(139, 92, 246, 0.5)',
-        shadow: '0 8px 32px rgba(139, 92, 246, 0.3)',
-        levelBadge: 'bg-violet-900/50',
-    },
-    2: {
-        background: 'linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%)',
-        border: '2px solid rgba(59, 130, 246, 0.5)',
-        shadow: '0 8px 32px rgba(59, 130, 246, 0.3)',
-        levelBadge: 'bg-blue-900/50',
-    },
-    3: {
-        background: 'linear-gradient(135deg, #14b8a6 0%, #2dd4bf 100%)',
-        border: '2px solid rgba(20, 184, 166, 0.5)',
-        shadow: '0 8px 32px rgba(20, 184, 166, 0.3)',
-        levelBadge: 'bg-teal-900/50',
-    },
-};
-
 const CustomNode = memo(({ data }: CustomNodeProps) => {
-    const style = levelStyles[data.level];
+    const isLevel2 = data.level === 2;
 
     return (
-        <div
-            className="px-4 py-3 rounded-xl min-w-[160px] backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:shadow-2xl"
-            style={{
-                background: style.background,
-                border: style.border,
-                boxShadow: style.shadow,
-            }}
-        >
+        <div className="rounded-lg shadow-md border border-[#1e3a5f] bg-white w-[220px] overflow-hidden">
             <Handle
                 type="target"
                 position={Position.Top}
-                className="!bg-white/50 !border-white/80 !w-3 !h-3"
+                className="w-2.5! h-2.5! bg-[#1e3a5f]! border-2 border-white!"
             />
 
-            <div className="flex flex-col items-center gap-1">
-                <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full text-white/80 ${style.levelBadge}`}>
-                    Level {data.level}
-                </span>
-                <span className="text-white font-semibold text-sm text-center">
-                    {data.label}
-                </span>
+            {/* Header */}
+            <div className="bg-[#1e3a5f] p-1.5 text-center text-white">
+                <div className="font-medium text-[10px]">{data.label}</div>
             </div>
+
+            {/* Buttons for Level 2 */}
+            {isLevel2 && (
+                <div className="p-2 space-y-1.5">
+                    <button className="w-full text-[10px] py-1 bg-white border border-slate-300 text-slate-700 rounded hover:bg-slate-50 transition-colors font-medium">
+                        Add Section
+                    </button>
+                    <button className="w-full text-[10px] py-1 bg-white border border-slate-300 text-slate-700 rounded hover:bg-slate-50 transition-colors font-medium">
+                        Generate page
+                    </button>
+                </div>
+            )}
 
             <Handle
                 type="source"
                 position={Position.Bottom}
-                className="!bg-white/50 !border-white/80 !w-3 !h-3"
+                className="w-2.5! h-2.5! bg-[#1e3a5f]! border-2 border-white!"
             />
         </div>
     );

@@ -1,33 +1,59 @@
 import { PageNode, HomeSection, HierarchyState } from '@/types/hierarchy';
 
-// Initial page hierarchy data
+// Initial page hierarchy data matching reference screenshot
 export const initialPages: PageNode[] = [
     // Level 1 - Root
-    { id: 'home', name: 'Home', level: 1, parentId: null },
+    { id: 'home', name: 'HomePage', level: 1, parentId: null },
 
     // Level 2 - Main Pages
-    { id: 'about', name: 'About', level: 2, parentId: 'home' },
-    { id: 'services', name: 'Services', level: 2, parentId: 'home' },
+    { id: 'about', name: 'About Us', level: 2, parentId: 'home' },
+    { id: 'courses', name: 'Courses', level: 2, parentId: 'home' },
+    { id: 'community', name: 'Community Forum', level: 2, parentId: 'home' },
     { id: 'blog', name: 'Blog', level: 2, parentId: 'home' },
-    { id: 'contact', name: 'Contact', level: 2, parentId: 'home' },
+    { id: 'contact', name: 'Contact Us', level: 2, parentId: 'home' },
 
-    // Level 3 - Subpages
-    { id: 'service-detail-1', name: 'Service Detail 1', level: 3, parentId: 'services' },
-    { id: 'service-detail-2', name: 'Service Detail 2', level: 3, parentId: 'services' },
-    { id: 'blog-post-1', name: 'Blog Post 1', level: 3, parentId: 'blog' },
-    { id: 'blog-post-2', name: 'Blog Post 2', level: 3, parentId: 'blog' },
-    { id: 'author-page', name: 'Author Page', level: 3, parentId: 'blog' },
-    { id: 'location-info', name: 'Location Info', level: 3, parentId: 'contact' },
-    { id: 'support-page', name: 'Support Page', level: 3, parentId: 'contact' },
+    // Level 3 - Subpages (Children of Level 2)
+    { id: 'course-detail', name: 'Course Detail Page', level: 3, parentId: 'courses' },
+    { id: 'live-classes', name: 'Live Classes', level: 3, parentId: 'courses' },
+    { id: 'mentorship', name: 'Mentorship Program', level: 3, parentId: 'community' },
 ];
 
-// Initial home page sections
+// Initial home page sections matching reference screenshot
 export const initialHomeSections: HomeSection[] = [
-    { id: 'hero', name: 'Hero', icon: '🚀' },
-    { id: 'features', name: 'Features', icon: '✨' },
-    { id: 'testimonials', name: 'Testimonials', icon: '💬' },
-    { id: 'cta', name: 'CTA', icon: '🎯' },
-    { id: 'footer', name: 'Footer', icon: '📋' },
+    {
+        id: 'navbar',
+        name: 'Header Navbar',
+        icon: ''
+    },
+    {
+        id: 'hero',
+        name: 'Hero',
+        icon: '',
+        description: 'Welcome to Code with Sandesh, your entry point to mastering coding! Explore our mission of making coding accessible and engage in a community that fosters support and growth.'
+    },
+    {
+        id: 'services',
+        name: 'Services',
+        icon: '',
+        description: 'Discover our comprehensive coding courses, available for beginners to advanced learners, designed to empower you with essential programming skills.'
+    },
+    {
+        id: 'features',
+        name: 'Features',
+        icon: '',
+        description: 'Explore the interactive curriculum of Code with Sandesh, encouraging practical learning through real-world projects that solidify your coding confidence.'
+    },
+    {
+        id: 'cta',
+        name: 'Call To Action',
+        icon: '',
+        description: 'Start your coding journey with us at Code with Sandesh! Enroll today and unlock your potential in the ever-evolving tech landscape.'
+    },
+    {
+        id: 'footer',
+        name: 'Footer',
+        icon: ''
+    },
 ];
 
 // Initial hierarchy state

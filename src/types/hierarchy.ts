@@ -11,6 +11,7 @@ export interface HomeSection {
   id: string;
   name: string;
   icon: string;
+  description?: string;
 }
 
 export interface HierarchyState {
@@ -23,4 +24,5 @@ export interface NodeData {
   level: 1 | 2 | 3;
   homeSections?: HomeSection[];
   onSectionsReorder?: (sections: HomeSection[]) => void;
+  [key: string]: any; // XYFlow indexing
 }

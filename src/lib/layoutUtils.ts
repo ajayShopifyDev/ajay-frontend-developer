@@ -1,5 +1,5 @@
 import dagre from 'dagre';
-import { Node, Edge } from 'reactflow';
+import { type Node, type Edge } from 'reactflow';
 import { NodeData } from '@/types/hierarchy';
 
 const nodeWidth = 180;
