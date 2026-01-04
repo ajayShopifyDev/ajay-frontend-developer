@@ -77,7 +77,7 @@ export const useHierarchy = () => {
         setEdges(edgesData);
     }, [nodesData, edgesData]);
 
-    const onNodesChange: OnNodesChange<Node<NodeData>> = useCallback(
+    const onNodesChange: OnNodesChange = useCallback(
         (changes) => setNodes((nds) => applyNodeChanges(changes, nds)),
         []
     );
